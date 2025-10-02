@@ -1,0 +1,394 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+/* -------------------------------------------------------------------------- */
+/* --- Color Variables (Black/Blue Theme) --- */
+/* -------------------------------------------------------------------------- */
+:root {
+  /* Base Colors (Light Mode - Fallback) */
+  --background: #ffffff; 
+  --foreground: #000000;
+
+  /* Black/Blue Theme Colors */
+  --primary-color: #3b82f6;  /* Blue-500 */
+  --accent-color: #1d4ed8;   /* Blue-700 */
+  --secondary-color: #60a5fa; /* Blue-400 */
+  --link-color: var(--primary-color);
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --neutral-color: #6b7280;
+}
+
+/* --- Dark Mode Variables (Primary Focus: Dark Blue Gradient) --- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* --- MODIFIED: Using dark blue shades instead of pure black --- */
+    --background: #0a101f;      /* A very dark, almost black, navy blue */
+    --foreground: #e5e7eb;      /* Off-white for better readability */
+    
+    /* RGB for calculating semi-transparent backgrounds/layers */
+    --background-rgb: 10, 16, 31;
+    --foreground-rgb: 229, 231, 235;
+
+    /* Black/Blue Theme Colors (can remain the same) */
+    --primary-color: #3b82f6;  /* Blue-500 */
+    --accent-color: #60a5fa;   /* Blue-400 */
+    --secondary-color: #1d4ed8; /* Blue-700 */
+    --link-color: var(--primary-color);
+    --success-color: #22c55e;
+    --error-color: #f87171;
+    --neutral-light: #9ca3af; 
+    --neutral-dark: #374151;
+    
+    /* RGB for Shadows and Effects */
+    --primary-color-rgb: 59, 130, 246;
+    --accent-color-rgb: 96, 165, 250;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* --- GLOBAL BODY STYLES --- */
+/* -------------------------------------------------------------------------- */
+body {
+  /* --- MODIFIED: Added a subtle linear gradient for depth --- */
+  background: linear-gradient(170deg, #0a101f 0%, #111827 50%, #0a101f 100%);
+  color: var(--foreground);
+  font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ... The rest of your styles remain the same ... */
+
+#__next,
+#root,
+.app-container {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+/* --- ANIMATION & GLITCH UTILITIES --- */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation: fade-in 0.8s ease-out forwards;
+}
+.animate-fade-in-delay-1 {
+  opacity: 0;
+  animation: fade-in 0.8s ease-out 0.2s forwards;
+}
+.animate-fade-in-delay-2 {
+  opacity: 0;
+  animation: fade-in 0.8s ease-out 0.4s forwards;
+}
+
+.glitch-layers {
+  position: relative;
+}
+
+.glitch-layers::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--primary-color);
+  opacity: 0.8;
+  text-shadow: -1px 0 var(--error-color);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip-path: inset(85% 0 1% 0); }
+  25% { clip-path: inset(10% 0 80% 0); }
+  50% { clip-path: inset(70% 0 5% 0); }
+  75% { clip-path: inset(40% 0 45% 0); }
+  100% { clip-path: inset(90% 0 8% 0); }
+}
+
+/* --- Black Veil Background System --- */
+.dark-veil {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  /* The veil will now sit on top of the body's gradient */
+  background: transparent; 
+}
+
+/* ... The rest of your .dark-veil pseudo-elements and component styles remain unchanged ... */
+
+/* ... all your .dark-veil pseudo-elements and orb styles ... */
+
+/* --- NAVBAR STYLES (Floating/Frosted Effect) --- */
+.navbar-floating {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem);
+  max-width: 80rem;
+  border-radius: 9999px;
+  background: rgba(var(--background-rgb, 0, 0, 0), 0.5); 
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(var(--foreground-rgb, 255, 255, 255), 0.08);
+  box-shadow: 0 4px 20px rgba(var(--background-rgb, 0, 0, 0), 0.5);
+  transition: all 0.3s ease;
+  z-index: 50;
+}
+
+.navbar-floating:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 8px 30px rgba(var(--primary-color-rgb, 59, 130, 246), 0.2); 
+  background: rgba(var(--background-rgb, 0, 0, 0), 0.7);
+  border-color: rgba(var(--primary-color-rgb, 59, 130, 246), 0.3);
+}
+
+.navbar-floating .nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4rem;
+  padding: 0 1.5rem;
+}
+
+/* ... and so on for all your other existing component styles (.btn-primary, .card, etc.) ... */
+
+.navbar-floating a {
+  color: var(--foreground);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.navbar-floating a:hover {
+  color: var(--primary-color);
+}
+
+/* -------------------------------------------------------------------------- */
+/* --- COMPONENT-SPECIFIC STYLES --- */
+/* -------------------------------------------------------------------------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--primary-color);
+  border-radius: 0.75rem;
+  border: none;
+  box-shadow: 0 4px 14px rgba(var(--primary-color-rgb, 59, 130, 246), 0.4); 
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(var(--accent-color-rgb, 96, 165, 250), 0.4); 
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  background-color: transparent;
+  border: 2px solid var(--primary-color);
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(var(--primary-color-rgb, 59, 130, 246), 0.3);
+}
+
+.card {
+  background: rgba(var(--background-rgb, 0, 0, 0), 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(var(--foreground-rgb, 255, 255, 255), 0.1);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgba(var(--primary-color-rgb, 59, 130, 246), 0.5);
+  box-shadow: 0 8px 25px rgba(var(--primary-color-rgb, 59, 130, 246), 0.15);
+  background: rgba(var(--background-rgb, 0, 0, 0), 0.8);
+  transform: translateY(-2px);
+}
+
+.form-input {
+  background: rgba(var(--background-rgb, 0, 0, 0), 0.4);
+  border: 1px solid rgba(var(--foreground-rgb, 255, 255, 255), 0.2);
+  border-radius: 0.5rem;
+  color: var(--foreground);
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb, 59, 130, 246), 0.3);
+  outline: none;
+  background: rgba(var(--background-rgb, 0, 0, 0), 0.6);
+}
+
+/* -------------------------------------------------------------------------- */
+/* --- GLOBAL BODY STYLES --- */
+/* -------------------------------------------------------------------------- */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+#__next,
+#root,
+.app-container {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+/* --- Text Color Utilities to Match HeroParallax --- */
+.text-hero-title {
+  color: var(--foreground);
+}
+
+.text-hero-subtitle {
+  color: var(--neutral-light);
+}
+
+.text-accent-blue {
+  color: var(--primary-color);
+}
+
+/* --- Backdrop Blur Utilities --- */
+.backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.backdrop-blur { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.backdrop-blur-lg { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.backdrop-blur-xl { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+
+/* -------------------------------------------------------------------------- */
+/* --- RESPONSIVE ADJUSTMENTS --- */
+/* -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .dark-veil::before {
+    width: 300%;
+    height: 300%;
+    filter: blur(100px);
+  }
+
+  .dark-veil::after {
+    width: 600px;
+    height: 600px;
+    filter: blur(50px);
+  }
+
+  .dark-veil__orb-1,
+  .dark-veil__orb-2,
+  .dark-veil__orb-3 {
+    width: 300px;
+    height: 300px;
+  }
+
+  .navbar-floating {
+    width: calc(100% - 1rem);
+    top: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark-veil::before,
+  .dark-veil::after,
+  .dark-veil__orb-1,
+  .dark-veil__orb-2,
+  .dark-veil__orb-3 {
+    animation: none !important;
+  }
+  
+  * {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* --- SCROLLBAR STYLES --- */
+/* -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(var(--background-rgb, 0, 0, 0), 0.8);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+  opacity: 0.7;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+  opacity: 1;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-color) rgba(var(--background-rgb, 0, 0, 0), 0.8);
+}
